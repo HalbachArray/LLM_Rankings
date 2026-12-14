@@ -1,0 +1,45 @@
+name: Update Rankings
+
+on:
+  schedule:
+    # 每天 00:00 UTC 运行，即北京时间 08:00
+    # 注意：GitHub 的 cron 有时会延迟几分钟到十几分钟，属于正常现象
+    - cron: "0 0 * * *"
+  workflow_dispatch:   # 允许在 Actions 页面手动点一次运行，方便首次测试
+
+permissions:
+  contents: write      # 必须，否则 git push 会返回 403
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Fetch rankings
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
+        run: python scripts/fetch_data.py
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/rankings.json
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "chore: update rankings $(date -u +'%Y-%m-%d')"
+            git push
+          fi
