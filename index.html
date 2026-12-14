@@ -30,7 +30,7 @@
   .flat { color:var(--muted); }
   .new { color:var(--accent); font-size:12px; }
   .provider { color:var(--muted); font-size:12px; }
-  .tokens { font-variant-numeric: tabular-nums; }
+  .tokens, .elo { font-variant-numeric: tabular-nums; }
   .empty { padding: 28px; color:var(--muted); text-align:center; }
   .error { padding: 16px; color:var(--red); font-size:13px; }
   @media (max-width: 640px) {
@@ -45,18 +45,34 @@
   <div class="meta" id="meta">加载中…</div>
 
   <div class="tabs">
-    <button class="tab active" data-panel="today">当日榜单</button>
-    <button class="tab" data-panel="week">最近一周变化</button>
+    <button class="tab active" data-panel="token-today">Token 当日榜</button>
+    <button class="tab" data-panel="token-week">Token 周变化</button>
+    <button class="tab" data-panel="speech">语音榜 (TTS)</button>
+    <button class="tab" data-panel="video">视频榜 (T2V)</button>
   </div>
 
-  <div class="panel active" id="panel-today">
-    <div class="section-title" id="today-title">Token 用量 · 当日 Top 20</div>
-    <div class="card"><table id="today-table"></table></div>
+  <!-- Token 当日 -->
+  <div class="panel active" id="panel-token-today">
+    <div class="section-title" id="token-today-title">Token 用量 · 当日 Top 20</div>
+    <div class="card"><table id="token-today-table"></table></div>
   </div>
 
-  <div class="panel" id="panel-week">
-    <div class="section-title" id="week-title">Token 用量 · 近 7 天排名变化（按变化幅度排序）</div>
-    <div class="card"><table id="week-table"></table></div>
+  <!-- Token 周变化 -->
+  <div class="panel" id="panel-token-week">
+    <div class="section-title" id="token-week-title">Token 用量 · 近 7 天排名变化</div>
+    <div class="card"><table id="token-week-table"></table></div>
+  </div>
+
+  <!-- 语音榜 -->
+  <div class="panel" id="panel-speech">
+    <div class="section-title" id="speech-title">语音合成 · Artificial Analysis ELO（免费端点）</div>
+    <div class="card"><table id="speech-table"></table></div>
+  </div>
+
+  <!-- 视频榜 -->
+  <div class="panel" id="panel-video">
+    <div class="section-title" id="video-title">文生视频 · Artificial Analysis ELO（免费端点）</div>
+    <div class="card"><table id="video-table"></table></div>
   </div>
 </div>
 
@@ -71,6 +87,14 @@ function fmtTokens(n) {
   return String(n);
 }
 
+function fmtElo(n) {
+  return (n == null) ? "-" : Number(n).toFixed(0);
+}
+
+function fmtCi(n) {
+  return (n == null) ? "-" : "±" + Number(n).toFixed(0);
+}
+
 function changeHtml(change, isNew) {
   if (isNew) return '<span class="new">NEW</span>';
   if (change == null) return '<span class="flat">—</span>';
@@ -79,37 +103,45 @@ function changeHtml(change, isNew) {
   return '<span class="flat">—</span>';
 }
 
-function renderTable(tableId, rows, opts = {}) {
-  const el = document.getElementById(tableId);
-  if (!rows || rows.length === 0) {
-    el.innerHTML = '<tr><td class="empty" colspan="6">暂无数据</td></tr>';
-    return;
-  }
-  const showChange = opts.showChange !== false;
-  let html = `<thead><tr>
-    <th style="width:48px">#</th>
-    <th>模型</th>
-    <th class="hide-sm">供应商</th>
-    <th>Token 用量</th>
-    ${showChange ? '<th>较 7 天前</th>' : ''}
-  </tr></thead><tbody>`;
-
-  for (const r of rows) {
-    html += `<tr>
-      <td class="rank">${r.rank}</td>
-      <td><strong>${escapeHtml(r.model)}</strong></td>
-      <td class="provider hide-sm">${escapeHtml(r.provider || "-")}</td>
-      <td class="tokens">${fmtTokens(r.tokens)}</td>
-      ${showChange ? `<td>${changeHtml(r.rank_change_7d, r.is_new)}</td>` : ''}
-    </tr>`;
-  }
-  html += "</tbody>";
-  el.innerHTML = html;
-}
-
 function escapeHtml(s) {
   if (s == null) return "";
   return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function renderTokenToday(rows) {
+  const el = document.getElementById("token-today-table");
+  if (!rows || rows.length === 0) {
+    el.innerHTML = '<tr><td class="empty" colspan="4">暂无数据</td></tr>'; return;
+  }
+  let html = `<thead><tr><th style="width:48px">#</th><th>模型</th><th class="hide-sm">供应商</th><th>Token 用量</th></tr></thead><tbody>`;
+  for (const r of rows) {
+    html += `<tr><td class="rank">${r.rank}</td><td><strong>${escapeHtml(r.model)}</strong></td><td class="provider hide-sm">${escapeHtml(r.provider)}</td><td class="tokens">${fmtTokens(r.tokens)}</td></tr>`;
+  }
+  el.innerHTML = html + "</tbody>";
+}
+
+function renderTokenWeek(rows) {
+  const el = document.getElementById("token-week-table");
+  if (!rows || rows.length === 0) {
+    el.innerHTML = '<tr><td class="empty" colspan="4">暂无数据</td></tr>'; return;
+  }
+  let html = `<thead><tr><th style="width:48px">#</th><th>模型</th><th>较 7 天前</th><th>Token 用量</th></tr></thead><tbody>`;
+  for (const r of rows) {
+    html += `<tr><td class="rank">${r.rank}</td><td><strong>${escapeHtml(r.model)}</strong></td><td>${changeHtml(r.rank_change_7d, r.is_new)}</td><td class="tokens">${fmtTokens(r.tokens)}</td></tr>`;
+  }
+  el.innerHTML = html + "</tbody>";
+}
+
+function renderArena(tableId, models) {
+  const el = document.getElementById(tableId);
+  if (!models || models.length === 0) {
+    el.innerHTML = '<tr><td class="empty" colspan="4">暂无数据</td></tr>'; return;
+  }
+  let html = `<thead><tr><th style="width:48px">#</th><th>模型</th><th class="hide-sm">供应商</th><th>ELO</th><th>95% CI</th></tr></thead><tbody>`;
+  for (const m of models) {
+    html += `<tr><td class="rank">${m.rank}</td><td><strong>${escapeHtml(m.model)}</strong></td><td class="provider hide-sm">${escapeHtml(m.provider)}</td><td class="elo">${fmtElo(m.elo)}</td><td class="provider">${fmtCi(m.ci_95)}</td></tr>`;
+  }
+  el.innerHTML = html + "</tbody>";
 }
 
 async function load() {
@@ -117,33 +149,43 @@ async function load() {
     const res = await fetch(DATA_URL + "?t=" + Date.now());
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-
     const meta = data.meta || {};
-    document.getElementById("meta").innerHTML =
-      `数据生成时间：${meta.generated_at ? new Date(meta.generated_at).toLocaleString("zh-CN") : "未知"} · ` +
-      `来源：<code>${escapeHtml(meta.source || "-")}</code><br>` +
-      `${escapeHtml(meta.attribution || "")}`;
 
+    document.getElementById("meta").innerHTML =
+      `数据生成时间：${meta.generated_at ? new Date(meta.generated_at).toLocaleString("zh-CN") : "未知"} · 来源：<code>${escapeHtml(meta.source || "-")}</code><br>${escapeHtml(meta.attribution || "")}`;
+
+    // Token 榜
     const usage = data.token_usage || {};
     if (usage.error) {
-      document.getElementById("today-title").textContent = "Token 用量 · 当日 Top 20";
-      document.getElementById("today-table").innerHTML =
-        `<tr><td class="error" colspan="5">数据获取失败：${escapeHtml(usage.error)}</td></tr>`;
+      document.getElementById("token-today-table").innerHTML = `<tr><td class="error" colspan="4">${escapeHtml(usage.error)}</td></tr>`;
     } else {
-      document.getElementById("today-title").textContent =
-        `Token 用量 · 当日 Top 20（${usage.as_of_date || "-"}）`;
-      renderTable("today-table", usage.today, { showChange: false });
+      document.getElementById("token-today-title").textContent = `Token 用量 · 当日 Top 20（${usage.as_of_date || "-"}）`;
+      renderTokenToday(usage.today);
+      document.getElementById("token-week-title").textContent = `Token 用量 · 近 7 天变化（${usage.compare_date || "-"} → ${usage.as_of_date || "-"}）`;
+      renderTokenWeek(usage.week_change);
     }
 
-    if (usage.week_change) {
-      document.getElementById("week-title").textContent =
-        `Token 用量 · 近 7 天排名变化（对比 ${usage.compare_date || "-"} → ${usage.as_of_date || "-"}）`;
-      renderTable("week-table", usage.week_change, { showChange: true });
+    // Artificial Analysis 榜
+    const aa = data.artificial_analysis || {};
+    const speech = aa.speech || {};
+    const video = aa.video || {};
+
+    if (speech.error) {
+      document.getElementById("speech-table").innerHTML = `<tr><td class="error" colspan="4">${escapeHtml(speech.error)}</td></tr>`;
+    } else {
+      document.getElementById("speech-title").textContent = `语音合成 · Artificial Analysis ELO（免费端点，${speech.models?.length || 0} 个模型）`;
+      renderArena("speech-table", speech.models);
     }
+
+    if (video.error) {
+      document.getElementById("video-table").innerHTML = `<tr><td class="error" colspan="4">${escapeHtml(video.error)}</td></tr>`;
+    } else {
+      document.getElementById("video-title").textContent = `文生视频 · Artificial Analysis ELO（免费端点，${video.models?.length || 0} 个模型）`;
+      renderArena("video-table", video.models);
+    }
+
   } catch (e) {
     document.getElementById("meta").textContent = "加载失败：" + e.message;
-    document.getElementById("today-table").innerHTML =
-      `<tr><td class="error" colspan="5">无法读取 data/rankings.json，请确认 GitHub Actions 已成功运行过一次。</td></tr>`;
   }
 }
 
