@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 模型榜单 · 每日自动更新</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --text:#e6e8ee; --muted:#8b93a3; --green:#3ddc97; --red:#ff6b6b; --accent:#6ea8fe; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width: 1080px; margin:0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .meta { color:var(--muted); font-size: 13px; margin-bottom: 22px; line-height: 1.6; }
+  .meta code { background:#20242d; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .tabs { display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
+  .tab { padding:8px 16px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer; font-size:14px; }
+  .tab.active { background:var(--accent); border-color:var(--accent); color:#0b0d12; font-weight:600; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .section-title { font-size:15px; color:var(--muted); margin: 22px 0 10px; font-weight:500; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  table { width:100%; border-collapse: collapse; font-size:14px; }
+  th, td { padding: 11px 14px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#1d212a; }
+  .rank { font-variant-numeric: tabular-nums; font-weight:600; }
+  .up { color:var(--green); font-weight:600; }
+  .down { color:var(--red); font-weight:600; }
+  .flat { color:var(--muted); }
+  .new { color:var(--accent); font-size:12px; }
+  .provider { color:var(--muted); font-size:12px; }
+  .tokens { font-variant-numeric: tabular-nums; }
+  .empty { padding: 28px; color:var(--muted); text-align:center; }
+  .error { padding: 16px; color:var(--red); font-size:13px; }
+  @media (max-width: 640px) {
+    th, td { padding: 9px 8px; font-size:12.5px; }
+    .hide-sm { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI 模型榜单 · 每日自动更新</h1>
+  <div class="meta" id="meta">加载中…</div>
+
+  <div class="tabs">
+    <button class="tab active" data-panel="today">当日榜单</button>
+    <button class="tab" data-panel="week">最近一周变化</button>
+  </div>
+
+  <div class="panel active" id="panel-today">
+    <div class="section-title" id="today-title">Token 用量 · 当日 Top 20</div>
+    <div class="card"><table id="today-table"></table></div>
+  </div>
+
+  <div class="panel" id="panel-week">
+    <div class="section-title" id="week-title">Token 用量 · 近 7 天排名变化（按变化幅度排序）</div>
+    <div class="card"><table id="week-table"></table></div>
+  </div>
+</div>
+
+<script>
+const DATA_URL = "data/rankings.json";
+
+function fmtTokens(n) {
+  if (n == null) return "-";
+  if (n >= 1e9) return (n/1e9).toFixed(2) + "B";
+  if (n >= 1e6) return (n/1e6).toFixed(2) + "M";
+  if (n >= 1e3) return (n/1e3).toFixed(1) + "K";
+  return String(n);
+}
+
+function changeHtml(change, isNew) {
+  if (isNew) return '<span class="new">NEW</span>';
+  if (change == null) return '<span class="flat">—</span>';
+  if (change > 0) return `<span class="up">↑ ${change}</span>`;
+  if (change < 0) return `<span class="down">↓ ${Math.abs(change)}</span>`;
+  return '<span class="flat">—</span>';
+}
+
+function renderTable(tableId, rows, opts = {}) {
+  const el = document.getElementById(tableId);
+  if (!rows || rows.length === 0) {
+    el.innerHTML = '<tr><td class="empty" colspan="6">暂无数据</td></tr>';
+    return;
+  }
+  const showChange = opts.showChange !== false;
+  let html = `<thead><tr>
+    <th style="width:48px">#</th>
+    <th>模型</th>
+    <th class="hide-sm">供应商</th>
+    <th>Token 用量</th>
+    ${showChange ? '<th>较 7 天前</th>' : ''}
+  </tr></thead><tbody>`;
+
+  for (const r of rows) {
+    html += `<tr>
+      <td class="rank">${r.rank}</td>
+      <td><strong>${escapeHtml(r.model)}</strong></td>
+      <td class="provider hide-sm">${escapeHtml(r.provider || "-")}</td>
+      <td class="tokens">${fmtTokens(r.tokens)}</td>
+      ${showChange ? `<td>${changeHtml(r.rank_change_7d, r.is_new)}</td>` : ''}
+    </tr>`;
+  }
+  html += "</tbody>";
+  el.innerHTML = html;
+}
+
+function escapeHtml(s) {
+  if (s == null) return "";
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+async function load() {
+  try {
+    const res = await fetch(DATA_URL + "?t=" + Date.now());
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    const meta = data.meta || {};
+    document.getElementById("meta").innerHTML =
+      `数据生成时间：${meta.generated_at ? new Date(meta.generated_at).toLocaleString("zh-CN") : "未知"} · ` +
+      `来源：<code>${escapeHtml(meta.source || "-")}</code><br>` +
+      `${escapeHtml(meta.attribution || "")}`;
+
+    const usage = data.token_usage || {};
+    if (usage.error) {
+      document.getElementById("today-title").textContent = "Token 用量 · 当日 Top 20";
+      document.getElementById("today-table").innerHTML =
+        `<tr><td class="error" colspan="5">数据获取失败：${escapeHtml(usage.error)}</td></tr>`;
+    } else {
+      document.getElementById("today-title").textContent =
+        `Token 用量 · 当日 Top 20（${usage.as_of_date || "-"}）`;
+      renderTable("today-table", usage.today, { showChange: false });
+    }
+
+    if (usage.week_change) {
+      document.getElementById("week-title").textContent =
+        `Token 用量 · 近 7 天排名变化（对比 ${usage.compare_date || "-"} → ${usage.as_of_date || "-"}）`;
+      renderTable("week-table", usage.week_change, { showChange: true });
+    }
+  } catch (e) {
+    document.getElementById("meta").textContent = "加载失败：" + e.message;
+    document.getElementById("today-table").innerHTML =
+      `<tr><td class="error" colspan="5">无法读取 data/rankings.json，请确认 GitHub Actions 已成功运行过一次。</td></tr>`;
+  }
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.panel).classList.add("active");
+  });
+});
+
+load();
+</script>
+</body>
+</html>
