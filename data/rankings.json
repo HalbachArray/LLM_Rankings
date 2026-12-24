@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T04:55:54.949152+00:00",
+  "generated_at": "2026-12-24T05:00:36.672927+00:00",
   "token_usage": {
     "error": "未配置 OPENROUTER_API_KEY",
     "today": [],
@@ -820,319 +820,326 @@
           "rank": 2
         },
         {
+          "model": "Dreamina Seedance 2.6",
+          "provider": "ByteDance Seed",
+          "elo": 1200,
+          "ci_95": 15,
+          "rank": 3
+        },
+        {
           "model": "PixVerse V7",
           "provider": "PixVerse",
           "elo": 1195,
           "ci_95": 14,
-          "rank": 3
+          "rank": 4
         },
         {
           "model": "HappyWan",
           "provider": "Alibaba",
           "elo": 1195,
           "ci_95": 16,
-          "rank": 4
+          "rank": 5
         },
         {
           "model": "Utopai X",
           "provider": "Utopai Studios",
           "elo": 1141,
           "ci_95": 14,
-          "rank": 5
+          "rank": 6
         },
         {
           "model": "HeyGen Video 1",
           "provider": "HeyGen",
           "elo": 1141,
           "ci_95": 12,
-          "rank": 6
+          "rank": 7
         },
         {
           "model": "MAGI-2",
           "provider": "Sand.ai",
           "elo": 1139,
           "ci_95": 13,
-          "rank": 7
+          "rank": 8
         },
         {
           "model": "Wan 3.0",
           "provider": "Alibaba",
           "elo": 1138,
           "ci_95": 13,
-          "rank": 8
+          "rank": 9
         },
         {
           "model": "MiniMax H3 Max",
           "provider": "Fal",
           "elo": 1134,
           "ci_95": 13,
-          "rank": 9
+          "rank": 10
         },
         {
           "model": "FLUX 3 Max",
           "provider": "Fal",
           "elo": 1134,
           "ci_95": 13,
-          "rank": 10
+          "rank": 11
         },
         {
           "model": "Hyperflow H3",
           "provider": "Video Rebirth",
           "elo": 1133,
           "ci_95": 13,
-          "rank": 11
+          "rank": 12
         },
         {
           "model": "MiniMax H3 (768p)",
           "provider": "MiniMax",
           "elo": 1127,
           "ci_95": 13,
-          "rank": 12
+          "rank": 13
         },
         {
           "model": "Kling 4.0",
           "provider": "KlingAI",
           "elo": 1115,
           "ci_95": 14,
-          "rank": 13
+          "rank": 14
         },
         {
           "model": "Gemini Omni Flash 1.2",
           "provider": "Google",
           "elo": 1109,
           "ci_95": 14,
-          "rank": 14
+          "rank": 15
         },
         {
           "model": "Dreamina Seedance 2.5",
           "provider": "ByteDance Seed",
           "elo": 1108,
           "ci_95": 13,
-          "rank": 15
+          "rank": 16
         },
         {
           "model": "P-Video-2-Pro",
           "provider": "Pruna AI",
           "elo": 1104,
           "ci_95": 13,
-          "rank": 16
+          "rank": 17
         },
         {
           "model": "SkyReels V4",
           "provider": "Skywork AI",
           "elo": 1099,
           "ci_95": 13,
-          "rank": 17
+          "rank": 18
         },
         {
           "model": "FLUX 3",
           "provider": "Black Forest Labs",
           "elo": 1095,
           "ci_95": 13,
-          "rank": 18
+          "rank": 19
         },
         {
           "model": "Pika H3 Flex",
           "provider": "Pika Art",
           "elo": 1094,
           "ci_95": 13,
-          "rank": 19
+          "rank": 20
         },
         {
           "model": "FLUX 3.1 (Quality)",
           "provider": "Black Forest Labs",
           "elo": 1093,
           "ci_95": 16,
-          "rank": 20
+          "rank": 21
         },
         {
           "model": "Dreamina Seedance 2.0",
           "provider": "ByteDance Seed",
           "elo": 1088,
           "ci_95": 13,
-          "rank": 21
+          "rank": 22
         },
         {
           "model": "Dreamina Seedance 2.5 Flash (720p)",
           "provider": "ByteDance Seed",
           "elo": 1078,
           "ci_95": 14,
-          "rank": 22
+          "rank": 23
         },
         {
           "model": "Gemini Omni Flash 1.1",
           "provider": "Google",
           "elo": 1075,
           "ci_95": 13,
-          "rank": 23
+          "rank": 24
         },
         {
           "model": "Agnes-Video-2.5",
           "provider": "Sapiens AI",
           "elo": 1060,
           "ci_95": 13,
-          "rank": 24
+          "rank": 25
         },
         {
           "model": "Grok Imagine Video 1.5",
           "provider": "SpaceXAI",
           "elo": 1043,
           "ci_95": 13,
-          "rank": 25
+          "rank": 26
         },
         {
           "model": "PixVerse V6 Max",
           "provider": "PixVerse",
           "elo": 1038,
           "ci_95": 14,
-          "rank": 26
+          "rank": 27
         },
         {
           "model": "HappyHorse-1.1",
           "provider": "Alibaba-ATH",
           "elo": 1033,
           "ci_95": 13,
-          "rank": 27
+          "rank": 28
         },
         {
           "model": "HappyHorse-1.0",
           "provider": "Alibaba-ATH",
           "elo": 1030,
           "ci_95": 13,
-          "rank": 28
+          "rank": 29
         },
         {
           "model": "Wan2.7-260612",
           "provider": "Alibaba",
           "elo": 1026,
           "ci_95": 13,
-          "rank": 29
+          "rank": 30
         },
         {
           "model": "Kling 3.0 1080p (Pro)",
           "provider": "KlingAI",
           "elo": 1000,
           "ci_95": 0,
-          "rank": 30
+          "rank": 31
         },
         {
           "model": "Kling 3.0 Omni 1080p (Pro)",
           "provider": "KlingAI",
           "elo": 987,
           "ci_95": 13,
-          "rank": 31
+          "rank": 32
         },
         {
           "model": "PixVerse V6",
           "provider": "PixVerse",
           "elo": 982,
           "ci_95": 14,
-          "rank": 32
+          "rank": 33
         },
         {
           "model": "Grok Imagine Video 1.5 Lite",
           "provider": "SpaceXAI",
           "elo": 970,
           "ci_95": 13,
-          "rank": 33
+          "rank": 34
         },
         {
           "model": "Veo 3.1",
           "provider": "Google",
           "elo": 955,
           "ci_95": 13,
-          "rank": 34
+          "rank": 35
         },
         {
           "model": "Veo 3.1 Fast",
           "provider": "Google",
           "elo": 950,
           "ci_95": 13,
-          "rank": 35
+          "rank": 36
         },
         {
           "model": "Veo 3.1 Lite",
           "provider": "Google",
           "elo": 938,
           "ci_95": 13,
-          "rank": 36
+          "rank": 37
         },
         {
           "model": "LTX-2.5 Pro",
           "provider": "Lightricks",
           "elo": 923,
           "ci_95": 14,
-          "rank": 37
+          "rank": 38
         },
         {
           "model": "LTX-2.5 Fast",
           "provider": "Lightricks",
           "elo": 922,
           "ci_95": 14,
-          "rank": 38
+          "rank": 39
         },
         {
           "model": "Runway Gen-4.5 (720p)",
           "provider": "Runway",
           "elo": 910,
           "ci_95": 14,
-          "rank": 39
+          "rank": 40
         },
         {
           "model": "Vidu Q3 Pro",
           "provider": "Vidu",
           "elo": 903,
           "ci_95": 14,
-          "rank": 40
+          "rank": 41
         },
         {
           "model": "Vidu Q3 Turbo",
           "provider": "Vidu",
           "elo": 891,
           "ci_95": 14,
-          "rank": 41
+          "rank": 42
         },
         {
           "model": "Kling O1 Pro (January)",
           "provider": "KlingAI",
           "elo": 888,
           "ci_95": 14,
-          "rank": 42
+          "rank": 43
         },
         {
           "model": "LTX-2.3 Fast",
           "provider": "Lightricks",
           "elo": 844,
           "ci_95": 14,
-          "rank": 43
+          "rank": 44
         },
         {
           "model": "LTX-2.3 Pro",
           "provider": "Lightricks",
           "elo": 831,
           "ci_95": 14,
-          "rank": 44
+          "rank": 45
         },
         {
           "model": "Pika 2.5",
           "provider": "Pika Art",
           "elo": 828,
           "ci_95": 15,
-          "rank": 45
+          "rank": 46
         },
         {
           "model": "Boreal",
           "provider": "Creatify",
           "elo": 827,
           "ci_95": 15,
-          "rank": 46
+          "rank": 47
         },
         {
           "model": "P-Video",
           "provider": "Pruna AI",
           "elo": 798,
           "ci_95": 15,
-          "rank": 47
+          "rank": 48
         }
       ]
     }
