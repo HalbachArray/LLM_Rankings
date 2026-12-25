@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T05:00:36.672927+00:00",
+  "generated_at": "2026-12-25T04:48:46.017115+00:00",
   "token_usage": {
     "error": "未配置 OPENROUTER_API_KEY",
     "today": [],
@@ -12,78 +12,78 @@
         {
           "model": "Qwen-Audio-3.1-TTS-Plus",
           "provider": "Alibaba",
-          "elo": 1365,
+          "elo": 1360,
           "ci_95": 17,
           "rank": 1
         },
         {
-          "model": "Eleven v4 Turbo",
-          "provider": "ElevenLabs",
-          "elo": 1347,
-          "ci_95": 13,
-          "rank": 2
-        },
-        {
-          "model": "Eleven v4",
-          "provider": "ElevenLabs",
-          "elo": 1345,
-          "ci_95": 13,
-          "rank": 3
-        },
-        {
           "model": "Mistral Voxtral 3.1 TTS",
           "provider": "Mistral",
-          "elo": 1344,
+          "elo": 1348,
           "ci_95": 17,
-          "rank": 4
+          "rank": 2
         },
         {
           "model": "Fish Audio S3 Pro",
           "provider": "Fish Audio",
-          "elo": 1340,
-          "ci_95": 18,
+          "elo": 1344,
+          "ci_95": 17,
+          "rank": 3
+        },
+        {
+          "model": "Eleven v4 Turbo",
+          "provider": "ElevenLabs",
+          "elo": 1344,
+          "ci_95": 13,
+          "rank": 4
+        },
+        {
+          "model": "Eleven v4",
+          "provider": "ElevenLabs",
+          "elo": 1342,
+          "ci_95": 13,
           "rank": 5
         },
         {
           "model": "MOSS-TTS-2.0-Pro-Preview",
           "provider": "MOSS AI",
-          "elo": 1311,
-          "ci_95": 16,
+          "elo": 1309,
+          "ci_95": 15,
           "rank": 6
         },
         {
           "model": "StepAudio 3 TTS",
           "provider": "StepFun",
-          "elo": 1308,
+          "elo": 1309,
           "ci_95": 14,
           "rank": 7
+        },
+        {
+          "model": "Lightning V3.1 Pro (Oct 2026)",
+          "provider": "Smallest.ai",
+          "elo": 1301,
+          "ci_95": 16,
+          "rank": 8
         },
         {
           "model": "Simba 3.5",
           "provider": "SpeechifyAI",
           "elo": 1300,
           "ci_95": 14,
-          "rank": 8
+          "rank": 9
         },
         {
           "model": "Sonic 3.6",
           "provider": "Cartesia",
-          "elo": 1298,
-          "ci_95": 12,
-          "rank": 9
-        },
-        {
-          "model": "Gemini 3.8 Flash TTS",
-          "provider": "Google",
-          "elo": 1289,
+          "elo": 1297,
           "ci_95": 11,
           "rank": 10
         },
         {
-          "model": "Lightning V3.1 Pro (Oct 2026)",
-          "provider": "Smallest.ai",
-          "elo": 1282,
-          "ci_95": 13,
+          "model": "Gemini 3.8 Flash TTS",
+          "provider": "Google",
+          "elo": 1288,
+          "ci_95": 11,
           "rank": 11
         },
         {
@@ -103,21 +103,21 @@
         {
           "model": "Gemini 3.8 Flash-Lite TTS",
           "provider": "Google",
-          "elo": 1269,
+          "elo": 1270,
           "ci_95": 11,
           "rank": 14
         },
         {
           "model": "Qwen-Audio-3.0-TTS-Plus",
           "provider": "Alibaba",
-          "elo": 1267,
+          "elo": 1265,
           "ci_95": 11,
           "rank": 15
         },
         {
           "model": "Simba 3.2",
           "provider": "SpeechifyAI",
-          "elo": 1258,
+          "elo": 1257,
           "ci_95": 10,
           "rank": 16
         },
@@ -145,7 +145,7 @@
         {
           "model": "StepAudio 2.5 TTS (Aug 2026)",
           "provider": "StepFun",
-          "elo": 1218,
+          "elo": 1219,
           "ci_95": 11,
           "rank": 20
         },
@@ -173,34 +173,34 @@
         {
           "model": "AssemblyAI-TTS-1",
           "provider": "AssemblyAI",
-          "elo": 1204,
+          "elo": 1205,
           "ci_95": 13,
           "rank": 24
         },
         {
           "model": "Eleven v3",
           "provider": "ElevenLabs",
-          "elo": 1198,
-          "ci_95": 10,
+          "elo": 1199,
+          "ci_95": 9,
           "rank": 25
         },
         {
           "model": "Sonic 3.5",
           "provider": "Cartesia",
-          "elo": 1197,
+          "elo": 1198,
           "ci_95": 10,
           "rank": 26
         },
         {
-          "model": "Soniox TTS Real-Time v2",
-          "provider": "Soniox",
-          "elo": 1183,
+          "model": "Luna TTS",
+          "provider": "VUI Labs",
+          "elo": 1182,
           "ci_95": 10,
           "rank": 27
         },
         {
-          "model": "Luna TTS",
-          "provider": "VUI Labs",
+          "model": "Soniox TTS Real-Time v2",
+          "provider": "Soniox",
           "elo": 1182,
           "ci_95": 10,
           "rank": 28
@@ -223,21 +223,21 @@
           "model": "Ming-3.0-tts",
           "provider": "Ant Group",
           "elo": 1175,
-          "ci_95": 12,
-          "rank": 31
-        },
-        {
-          "model": "Gradium TTS (Sep 2026)",
-          "provider": "Gradium",
-          "elo": 1172,
           "ci_95": 11,
-          "rank": 32
+          "rank": 31
         },
         {
           "model": "Speech 2.8 HD",
           "provider": "MiniMax",
           "elo": 1172,
           "ci_95": 9,
+          "rank": 32
+        },
+        {
+          "model": "Gradium TTS (Sep 2026)",
+          "provider": "Gradium",
+          "elo": 1172,
+          "ci_95": 11,
           "rank": 33
         },
         {
@@ -257,7 +257,7 @@
         {
           "model": "Falcon 2",
           "provider": "Murf AI",
-          "elo": 1158,
+          "elo": 1157,
           "ci_95": 11,
           "rank": 36
         },
@@ -271,21 +271,21 @@
         {
           "model": "Speech 2.8 Turbo",
           "provider": "MiniMax",
-          "elo": 1150,
+          "elo": 1151,
           "ci_95": 10,
           "rank": 38
         },
         {
           "model": "Falcon 2.1",
           "provider": "Murf AI",
-          "elo": 1148,
+          "elo": 1149,
           "ci_95": 13,
           "rank": 39
         },
         {
           "model": "Async Flash v1.5",
           "provider": "async",
-          "elo": 1139,
+          "elo": 1138,
           "ci_95": 11,
           "rank": 40
         },
@@ -299,21 +299,21 @@
         {
           "model": "Async Pro v1.0",
           "provider": "async",
-          "elo": 1135,
+          "elo": 1134,
           "ci_95": 11,
           "rank": 42
         },
         {
           "model": "Pearl TTS v2 Flash",
           "provider": "NLPearl",
-          "elo": 1131,
+          "elo": 1132,
           "ci_95": 15,
           "rank": 43
         },
         {
           "model": "Speech 2.6 Turbo",
           "provider": "MiniMax",
-          "elo": 1127,
+          "elo": 1128,
           "ci_95": 10,
           "rank": 44
         },
@@ -327,21 +327,21 @@
         {
           "model": "Coda v2",
           "provider": "Rime",
-          "elo": 1123,
+          "elo": 1124,
           "ci_95": 12,
           "rank": 46
         },
         {
           "model": "SILMA TTS v2",
           "provider": "SILMA AI",
-          "elo": 1116,
+          "elo": 1115,
           "ci_95": 12,
           "rank": 47
         },
         {
           "model": "AssemblyAI-TTS-1.1",
           "provider": "AssemblyAI",
-          "elo": 1114,
+          "elo": 1113,
           "ci_95": 14,
           "rank": 48
         },
@@ -390,7 +390,7 @@
         {
           "model": "Step Audio EditX (Mar 2026)",
           "provider": "StepFun",
-          "elo": 1099,
+          "elo": 1098,
           "ci_95": 11,
           "rank": 55
         },
@@ -411,7 +411,7 @@
         {
           "model": "OpenAudio S1",
           "provider": "Fish Audio",
-          "elo": 1092,
+          "elo": 1093,
           "ci_95": 10,
           "rank": 58
         },
@@ -437,15 +437,15 @@
           "rank": 61
         },
         {
-          "model": "Speech-02-Turbo",
-          "provider": "MiniMax",
+          "model": "Speech 2.6",
+          "provider": "Hithink",
           "elo": 1086,
           "ci_95": 11,
           "rank": 62
         },
         {
-          "model": "Speech 2.6",
-          "provider": "Hithink",
+          "model": "Speech-02-Turbo",
+          "provider": "MiniMax",
           "elo": 1086,
           "ci_95": 11,
           "rank": 63
@@ -467,7 +467,7 @@
         {
           "model": "Flash v2.5",
           "provider": "ElevenLabs",
-          "elo": 1075,
+          "elo": 1074,
           "ci_95": 10,
           "rank": 66
         },
@@ -481,7 +481,7 @@
         {
           "model": "GPT-Realtime-2",
           "provider": "OpenAI",
-          "elo": 1070,
+          "elo": 1071,
           "ci_95": 11,
           "rank": 68
         },
@@ -514,15 +514,15 @@
           "rank": 72
         },
         {
-          "model": "Magpie-Multilingual 357M (Feb 2026)",
-          "provider": "NVIDIA",
-          "elo": 1061,
+          "model": "Octave 2",
+          "provider": "Hume AI",
+          "elo": 1060,
           "ci_95": 11,
           "rank": 73
         },
         {
-          "model": "Octave 2",
-          "provider": "Hume AI",
+          "model": "Magpie-Multilingual 357M (Feb 2026)",
+          "provider": "NVIDIA",
           "elo": 1060,
           "ci_95": 11,
           "rank": 74
@@ -537,35 +537,35 @@
         {
           "model": "Maya 2 Flash",
           "provider": "Maya Research",
-          "elo": 1052,
+          "elo": 1051,
           "ci_95": 12,
           "rank": 76
         },
         {
           "model": "MiMo-V2.5-TTS",
           "provider": "Xiaomi",
-          "elo": 1050,
+          "elo": 1051,
           "ci_95": 11,
           "rank": 77
         },
         {
           "model": "Maya 2 Global",
           "provider": "Maya Research",
-          "elo": 1050,
+          "elo": 1049,
           "ci_95": 12,
           "rank": 78
-        },
-        {
-          "model": "Coda",
-          "provider": "Rime",
-          "elo": 1048,
-          "ci_95": 11,
-          "rank": 79
         },
         {
           "model": "Maya1",
           "provider": "Maya Research",
           "elo": 1048,
+          "ci_95": 11,
+          "rank": 79
+        },
+        {
+          "model": "Coda",
+          "provider": "Rime",
+          "elo": 1047,
           "ci_95": 11,
           "rank": 80
         },
@@ -605,17 +605,17 @@
           "rank": 85
         },
         {
-          "model": "Lightning v3.1",
-          "provider": "Smallest.ai",
-          "elo": 1034,
-          "ci_95": 11,
-          "rank": 86
-        },
-        {
           "model": "Polly Long-Form",
           "provider": "Amazon",
           "elo": 1034,
           "ci_95": 13,
+          "rank": 86
+        },
+        {
+          "model": "Lightning v3.1",
+          "provider": "Smallest.ai",
+          "elo": 1034,
+          "ci_95": 11,
           "rank": 87
         },
         {
@@ -635,7 +635,7 @@
         {
           "model": "Bland Speech v3",
           "provider": "Bland AI",
-          "elo": 1030,
+          "elo": 1029,
           "ci_95": 11,
           "rank": 90
         },
@@ -663,7 +663,7 @@
         {
           "model": "Raon SpeechLM",
           "provider": "Krafton",
-          "elo": 1005,
+          "elo": 1006,
           "ci_95": 12,
           "rank": 94
         },
@@ -705,7 +705,7 @@
         {
           "model": "Neuphonic TTS",
           "provider": "Neuphonic",
-          "elo": 940,
+          "elo": 941,
           "ci_95": 14,
           "rank": 100
         },
@@ -762,7 +762,7 @@
           "model": "Standard",
           "provider": "Google",
           "elo": 885,
-          "ci_95": 13,
+          "ci_95": 12,
           "rank": 108
         },
         {
@@ -782,7 +782,7 @@
         {
           "model": "Airy TTS",
           "provider": "Airy",
-          "elo": 852,
+          "elo": 853,
           "ci_95": 19,
           "rank": 111
         },
